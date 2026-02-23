@@ -1,30 +1,42 @@
+;; Mock sBTC Token Contract for local Clarinet development
+;; Replace with the real sBTC contract when deploying to testnet/mainnet
 
-;; title: bot
-;; version:
-;; summary:
-;; description:
+(define-fungible-token sbtc)
 
-;; traits
-;;
+(define-constant ERR-NOT-AUTHORIZED (err u100))
+(define-constant ERR-INSUFFICIENT-BALANCE (err u101))
 
-;; token definitions
-;;
+(define-public (transfer (amount uint) (sender principal) (recipient principal) (memo (optional (buff 34))))
+  (begin
+    (asserts! (is-eq tx-sender sender) ERR-NOT-AUTHORIZED)
+    (ft-transfer? sbtc amount sender recipient)
+  )
+)
 
-;; constants
-;;
+(define-public (mint (amount uint) (recipient principal))
+  (ft-mint? sbtc amount recipient)
+)
 
-;; data vars
-;;
+(define-read-only (get-balance (owner principal))
+  (ok (ft-get-balance sbtc owner))
+)
 
-;; data maps
-;;
+(define-read-only (get-total-supply)
+  (ok (ft-get-supply sbtc))
+)
 
-;; public functions
-;;
+(define-read-only (get-name)
+  (ok "Stacked Bitcoin")
+)
 
-;; read only functions
-;;
+(define-read-only (get-symbol)
+  (ok "sBTC")
+)
 
-;; private functions
-;;
+(define-read-only (get-decimals)
+  (ok u8)
+)
 
+(define-read-only (get-token-uri)
+  (ok none)
+)
